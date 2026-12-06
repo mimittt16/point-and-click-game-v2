@@ -1,8 +1,8 @@
 # Warung Senja — Point and Click
 
-[![make.fun](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/mimittt16/point-and-click-game/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/mimittt16/point-and-click-game/reward.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![make.fun · best-point-and-click-game-20261206-2000](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/mimittt16/point-and-click-game-v2/rank.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/mimittt16/point-and-click-game-v2/reward.svg)](https://make.fun/bounty/best-point-and-click-game-20261206-2000?utm_source=github&utm_medium=readme&utm_campaign=best-point-and-click-game-20261206-2000)
 
 A cozy point-and-click game set at a small Indonesian coffee stall at dusk.
 You are the keeper of **Warung Senja**: unlock the sugar tin with the brass
