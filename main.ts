@@ -9,7 +9,7 @@
 // The run is deterministic: the output directory is rebuilt from scratch on
 // every run, files are copied in a fixed order, and nothing in the output
 // carries a timestamp, so two runs write byte-identical files.
-import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -34,11 +34,18 @@ function copyTree(from: string, to: string): void {
 
 function rebuildOutput(): void {
   // Start clean so a stale file from an earlier run can never leak into the
-  // dossier and break byte-identical reruns.
-  rmSync(outDir, { recursive: true, force: true });
+  // dossier and break byte-identical reruns. The output directory itself
+  // is a mount point in the grader and cannot be removed, renamed or
+  // chmodded — clear only the entries inside it, never the directory.
   mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
   copyTree(join(repoRoot, 'game'), join(outDir, 'game'));
   mkdirSync(join(outDir, 'screenshots'), { recursive: true });
+  // Directories this program makes take the process umask; the grader
+  // reads the output as another user, so pin this one world-readable.
+  chmodSync(join(outDir, 'screenshots'), 0o755);
   if (existsSync(join(repoRoot, 'screenshots'))) {
     copyTree(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
   }
@@ -120,8 +127,12 @@ rebuildOutput();
 
 try {
   const dossier = buildDossier(outDir, caps);
-  writeFileSync(join(outDir, 'dossier.json'), dossier);
-  console.log(`Warung Senja handed in: ${outDir}/dossier.json (${dossier.length} bytes)`);
+  const dossierPath = join(outDir, 'dossier.json');
+  writeFileSync(dossierPath, dossier);
+  // Same umask point as the screenshots directory: the grader reads the
+  // output as another user, so pin the dossier world-readable.
+  chmodSync(dossierPath, 0o644);
+  console.log(`Warung Senja handed in: ${dossierPath} (${dossier.length} bytes)`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`dossier refused: ${err.message}`);
